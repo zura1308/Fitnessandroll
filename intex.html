@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e6">
+  <meta name="description" content="Roll and Fitness — a little friendly competition, one roll at a time.">
+  <title>Roll and Fitness — Move together</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Roll and Fitness home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="brand-name">roll <span class="brand-light">and fitness</span></span></a>
+      <div class="header-status"><span class="status-pip"></span> PLAY WITH FRIENDS</div>
+    </header>
+
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> A FRIENDLY FITNESS GAME</p>
+        <h1>Roll the dice.<br><em>Get moving.</em></h1>
+        <p class="hero-note">Two wooden dice. Six ways to move.</p>
+
+        <section class="entry-card" id="entry-card" aria-label="Create or join a room">
+          <div class="entry-top"><span class="entry-step">01</span><span class="entry-caption">YOUR NAME</span></div>
+          <label class="field-label" for="player-name">CHOOSE A NAME</label>
+          <div class="input-wrap"><span class="input-spark" aria-hidden="true">✳</span><input id="player-name" maxlength="20" autocomplete="nickname" placeholder="Name or nickname"><span class="input-count" id="name-count">0 / 20</span></div>
+          <div class="action-row">
+            <button class="button button-primary" id="create-btn" type="button">CREATE ROOM <span aria-hidden="true">↗</span></button>
+            <button class="button button-secondary" id="join-btn" type="button">JOIN ROOM <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="entry-foot"><span class="foot-dots"><i></i><i></i><i></i></span><span>10–60 reps <b>·</b> 6 moves</span></div>
+        </section>
+      </div>
+
+      <div class="visual-column" aria-label="Wooden fitness dice">
+        <div class="dice-stage">
+          <div class="stage-top"><span>ROLL AND FITNESS</span><span>NO. 001</span></div>
+          <div class="dice-stack">
+            <img class="hero-number-die" src="assets/img/20.webp" alt="20 TIMES dice">
+            <img class="hero-move-die" src="assets/img/squad.webp" alt="SQUAT exercise die">
+          </div>
+          <div class="stage-bottom"><span>NUMBER</span><span class="stage-cross">✳</span><span>MOVEMENT</span></div>
+          <span class="stage-orbit orbit-one" aria-hidden="true"></span>
+          <span class="stage-orbit orbit-two" aria-hidden="true"></span>
+        </div>
+        <div class="float-tag"><span class="tag-star">✳</span><span>YOUR<br>MOVE</span></div>
+        <div class="visual-index"><span>01</span> / THE DICE</div>
+      </div>
+    </section>
+
+    <footer class="page-footer"><span>ROLL AND FITNESS <i>©</i> 2026</span><span>ROLL. MOVE. REPEAT. <b>↗</b></span></footer>
+  </main>
+
+  <dialog class="modal" id="join-modal" aria-labelledby="join-title">
+    <form method="dialog" class="modal-card" id="join-form">
+      <button class="modal-close" type="button" aria-label="Close" data-close>×</button>
+      <p class="modal-kicker">ROLL AND FITNESS</p>
+      <h2 id="join-title">Enter room code</h2>
+      <input class="code-input" id="room-code" maxlength="6" autocomplete="off" placeholder="ABC123" aria-label="Room code" aria-describedby="join-error">
+      <p class="form-error" id="join-error" role="status"></p>
+      <button class="button button-primary modal-submit" type="submit">JOIN ROOM <span aria-hidden="true">↗</span></button>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="room-modal" aria-labelledby="room-title">
+    <div class="room-card">
+      <button class="modal-close" type="button" aria-label="Close" data-close>×</button>
+      <div class="room-header"><span class="room-mark"><i></i><i></i><i></i></span><span class="room-live"><i></i> LIVE</span></div>
+      <h2 id="room-title">Your room is ready</h2>
+      <div class="room-code"><span id="room-code-display">------</span><button id="copy-code" type="button" aria-label="Copy room code">COPY <span>↗</span></button></div>
+      <div class="room-body"><div><span class="room-label">PLAYERS</span><div class="player-list" id="player-list"></div></div><div class="turn-pill"><span class="online-dot"></span><span id="turn-text">YOUR TURN</span></div></div>
+      <div class="dice-area">
+        <div class="rolled-die number-die" id="number-die"><img id="number-image" src="assets/img/20.webp" alt="20 TIMES"></div>
+        <div class="rolled-die move-die" id="move-die"><img id="exercise-image" src="assets/img/jump.webp" alt="JUMP"></div>
+      </div>
+      <p class="roll-result" id="roll-result">Roll the dice to get moving</p>
+      <button class="button button-primary roll-button" id="roll-btn" type="button">ROLL THE DICE <span aria-hidden="true">↗</span></button>
+    </div>
+  </dialog>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>
