@@ -119,7 +119,7 @@
       room.lastRoll = { playerId, name: current.name, number, exercise: exercise.name, time: Date.now() };
       room.turn = (room.turn + 1) % room.players.length;
       saveRoom();
-    }, 650);
+    }, 760);
   });
   document.querySelector('#copy-code').addEventListener('click', async event => {
     try {
